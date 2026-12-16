@@ -11,11 +11,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/roboto": "5.3.0",
+    "@fontsource-variable/roboto": "5.3.1",
     "@mdi/js": "7.4.47",
     "vue": "^3.5.39",
     "vue-router": "^5.3.1",
-    "vuetify": "4.3.1"
+    "vuetify": "4.4.0"
   },
   "devDependencies": {
     "@types/node": "^24.13.2",
