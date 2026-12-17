@@ -38,22 +38,73 @@ the machines keep the kernel they have and update everything else.
    and `zfs-linux` from the AUR with `makepkg` and adds them to the pacman database.
 3. Clients list the repository in `/etc/pacman.conf` and install `zfs-linux` and `zfs-utils` from it.
 
+A client needs one section in `/etc/pacman.conf`:
+
+```ini
+[zfslocal]
+SigLevel = Optional TrustAll
+Server = https://zfs.example.com/$repo/$arch
+```
+
+`zfslocal` is the name of the repository, and `zfs.example.com` your server. After that, one command installs ZFS,
+and every later `sudo pacman -Syu` updates the kernel and `zfs-linux` together:
+
+```bash
+sudo pacman -Syu zfs-linux zfs-utils
+```
+
+[Set up a client](getting-started/clients.md) explains the lines, signed packages and `linux-lts`.
+
 OpenZFS supports each Linux version only after a release declares it (`Linux-Maximum` in its `META` file). The server
 reads that, warns before a build that will probably fail, and pauses automatic builds for a kernel that OpenZFS
 refused. See [New kernels and OpenZFS support](guides/new-kernels.md).
 
+## Features
+
+- Builds `zfs-linux` and `zfs-utils` as soon as Arch Linux publishes a new `linux` or `linux-lts`.
+- Serves them as a pacman repository, signed if you give it a key.
+- Knows which kernels OpenZFS supports, and warns before a build that will probably fail.
+- Rebuilds the module when it no longer matches the OpenZFS version of `zfs-utils`.
+- Runs the builds as Kubernetes Jobs, or as Docker containers on a single machine.
+- Prometheus metrics, for alerts on failed builds and on kernels that are held back.
+
 ## The web UI
 
-| Page | Shows |
-|---|---|
-| Dashboard | Each kernel of Arch Linux next to the newest kernel with packages here, OpenZFS support, the last failed build with its cause, and the package catalog. |
-| Install | The `pacman.conf` section and the install command for the chosen kernel. |
-| Builds | A form to build any kernel and OpenZFS version, and the build jobs with their logs: highlighted, with collapsible sections, search, copy and download. |
-| Analytics | Failing kernels, success rates, build durations and a filterable list of builds. |
-| Settings | The check interval, the build node and display settings. |
+The web UI runs on the server, next to the repository. The [demo](https://markusressel.github.io/arch-zfs-builder/demo/)
+shows it with made-up data.
+
+=== "Dashboard"
+
+    Each kernel of Arch Linux next to the newest kernel with packages here, OpenZFS support, the last failed build
+    with its cause, and the package catalog: the screenshot at the top of this page.
+
+=== "Install"
+
+    The `pacman.conf` section and the install command for the chosen kernel, with the address of your server filled in.
+
+    ![The Install page with the pacman.conf section and the install command](screenshots/install.png)
+
+=== "Builds"
+
+    A form to build any kernel and OpenZFS version, and the build jobs with their logs: highlighted, with collapsible
+    sections, search, copy and download.
+
+    ![The Builds page with the build form and the build jobs](screenshots/builds.png)
+
+=== "Analytics"
+
+    Failing kernels, success rates, build durations and a filterable list of builds.
+
+    ![The Analytics page: health per kernel, the last 30 days, build durations and the list of builds](screenshots/analytics.png)
+
+A Settings page changes the check interval and the build node while the server runs.
 
 ## Where to go next
 
 - [Deploy in Kubernetes](getting-started/kubernetes.md) or [run it with Docker](getting-started/docker.md).
 - [Set up a client](getting-started/clients.md).
 - [Update a machine while ZFS is held back](guides/held-back-updates.md).
+- Looking for a setting? [Configuration](reference/configuration.md) lists them all, with their defaults.
+- A build failed? [Failed builds](guides/failed-builds.md) explains the causes.
+- Want to know how it works inside? The [development pages](development/index.md) describe the architecture and the
+  builder.

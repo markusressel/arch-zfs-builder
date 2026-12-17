@@ -79,6 +79,7 @@ redeploy namespace="arch-repo" deployment="arch-repo-server":
 # Build the documentation site into site/, like CI (fails on broken links)
 docs:
     uvx zensical build --clean --strict
+    python3 scripts/check-terms.py site
 
 # Preview the documentation site with live reload
 docs-serve port="8001":

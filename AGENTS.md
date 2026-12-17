@@ -13,6 +13,20 @@ area before changing it:
 | API, metrics | `docs/reference/api.md`, `docs/reference/metrics.md` |
 | Failure categories, OpenZFS states, held-back updates | `docs/guides/` |
 
+## Documentation
+
+- `just docs` builds the site into `site/` like CI: `zensical build --clean --strict` (a broken link or anchor fails)
+  and `scripts/check-terms.py`. `just docs-serve` previews it on http://localhost:8001 with live reload.
+- Sections are folders, as in the navigation: `getting-started/` (install, first client), `guides/` (one goal from
+  start to end), `reference/` (every option, the API, metrics), `development/` (how it works inside and why).
+- The home page says what it is, why, and shows one example and the web UI; no defaults or edge cases.
+- Links between pages are relative (`../guides/signing.md#set-it-up`, anchors as the site makes them).
+- Notes use the site's admonitions (`!!! note`, `!!! warning "Title"`), not GitHub's `> [!NOTE]`; the README is for
+  GitHub and keeps `> [!NOTE]`.
+- `docs/javascripts/terms.js` links the first mention of a term on each page to the section that explains it. A new
+  setting or concept with a section of its own gets an entry; `just docs` checks the targets. Write the term the same
+  way everywhere, so it is found.
+
 ## Rules
 
 - Before a commit: `go test ./...`, `gofmt -l .` (no output); with changes in `web/` also `just test-ui` and

@@ -1,6 +1,6 @@
 # The documentation site, built with Zensical (https://zensical.org):
 #   just docs-serve        # preview on http://localhost:8001
-#   just docs              # zensical build --clean --strict, like CI
+#   just docs              # zensical build --clean --strict and scripts/check-terms.py, like CI
 # .github/workflows/docs.yml publishes it to GitHub Pages on every push to main.
 
 [project]
@@ -11,10 +11,13 @@ site_url = "https://markusressel.github.io/arch-zfs-builder/"
 repo_url = "https://github.com/markusressel/arch-zfs-builder"
 repo_name = "markusressel/arch-zfs-builder"
 edit_uri = "edit/main/docs/"
+copyright = "Copyright &copy; Markus Ressel, AGPL-3.0"
 docs_dir = "docs"
 site_dir = "site"
 # The colors of the web UI, see the comment at the top of the file.
 extra_css = ["stylesheets/extra.css"]
+# The first mention of a term on a page links to the section that explains it, see the comment at the top of the file.
+extra_javascript = ["javascripts/terms.js"]
 
 nav = [
   { "Home" = "index.md" },
