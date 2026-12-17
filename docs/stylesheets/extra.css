@@ -258,3 +258,20 @@
   --md-code-hl-name-color: #e6edf3;
   --md-code-hl-generic-color: #8b949e;
 }
+
+/* Links of docs/javascripts/terms.js: dotted, so the text doesn't turn into a sea of links */
+.md-typeset a.azb-term {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.md-typeset a.azb-term:hover {
+  text-decoration-style: solid;
+}
+
+/* Screenshots on the home page: the border of the UI's cards */
+.md-typeset .tabbed-block img,
+.md-typeset figure img {
+  border: 1px solid var(--azb-border);
+  border-radius: 0.5rem;
+}
