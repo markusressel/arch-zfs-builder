@@ -29,7 +29,7 @@ jobs:
       - run: pip install zensical
       # --strict: a broken link or anchor fails the build
       - run: zensical build --clean --strict
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
