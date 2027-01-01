@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/roboto": "5.3.1",
+    "@fontsource-variable/roboto": "6.0.0",
     "@mdi/js": "7.4.47",
     "vue": "^3.5.39",
     "vue-router": "^5.3.1",
